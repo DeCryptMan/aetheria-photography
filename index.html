@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria Photography</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Playfair Display for headings and Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Подключение основного CSS-файла -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-300">
+
+    <!-- Кастомный курсор -->
+    <div id="custom-cursor"></div>
+
+    <!-- Шапка сайта -->
+    <header class="bg-gray-800 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-white interactive-element">
+                <span class="text-indigo-400 font-extrabold">Aetheria</span> Photography
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#about" class="text-gray-400 hover:text-indigo-400 transition-colors interactive-element">Обо мне</a>
+                <a href="#services" class="text-gray-400 hover:text-indigo-400 transition-colors interactive-element">Услуги</a>
+                <a href="#portfolio" class="text-gray-400 hover:text-indigo-400 transition-colors interactive-element">Портфолио</a>
+                <a href="#testimonials" class="text-gray-400 hover:text-indigo-400 transition-colors interactive-element">Отзывы</a>
+                <a href="#contact" class="text-gray-400 hover:text-indigo-400 transition-colors interactive-element">Контакты</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-400 hover:text-indigo-400 text-2xl transition-colors interactive-element">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-800 absolute w-full left-0 transition-all duration-300">
+            <a href="#about" class="block py-4 px-8 text-gray-300 hover:bg-gray-700 interactive-element">Обо мне</a>
+            <a href="#services" class="block py-4 px-8 text-gray-300 hover:bg-gray-700 interactive-element">Услуги</a>
+            <a href="#portfolio" class="block py-4 px-8 text-gray-300 hover:bg-gray-700 interactive-element">Портфолио</a>
+            <a href="#testimonials" class="block py-4 px-8 text-gray-300 hover:bg-gray-700 interactive-element">Отзывы</a>
+            <a href="#contact" class="block py-4 px-8 text-gray-300 hover:bg-gray-700 interactive-element">Контакты</a>
+        </div>
+    </header>
+
+    <!-- Главный экран с 3D-фоном -->
+    <section id="hero-section" class="relative h-screen flex items-center justify-center text-white text-center hero-bg-container">
+        <canvas id="threejs-canvas" class="absolute inset-0"></canvas>
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="relative z-10 p-6 md:p-12">
+            <h1 id="hero-title" class="text-4xl md:text-6xl font-bold mb-4 opacity-0 scale-90 transition-all duration-1000 ease-out">
+                <span class="text-indigo-400">Aetheria</span> Photography
+            </h1>
+            <p id="typewriter" class="text-lg md:text-2xl mb-8 font-light max-w-3xl mx-auto min-h-[3rem]"></p>
+            <a href="#contact" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 interactive-element">
+                Заказать съемку
+            </a>
+        </div>
+    </section>
+
+    <!-- Секция "Обо мне" -->
+    <section id="about" class="py-20 bg-gray-900 fade-in-up">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div id="about-image-container" class="flex justify-center md:justify-start relative interactive-element">
+                <img src="https://placehold.co/500x500/282c34/d1d5db?text=Фотограф" alt="Обо мне" class="rounded-xl shadow-2xl w-full max-w-lg">
+                <div id="about-text-overlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-70 rounded-xl opacity-0 transition-opacity duration-500 cursor-pointer">
+                    <p class="text-white text-center text-2xl font-bold p-4">
+                        Каждый кадр — это история, рассказанная с душой.
+                    </p>
+                </div>
+            </div>
+            <div id="about-text-content" class="text-center md:text-left">
+                <h2 class="text-4xl font-bold text-white mb-6">Создатель Aetheria</h2>
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    Я верю, что лучшая фотография — та, которая рассказывает историю. Я не просто делаю снимки, я ловлю моменты, которые останутся с вами навсегда. Мой подход сочетает в себе естественность и художественное видение, чтобы каждый кадр был уникальным произведением искусства.
+                </p>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Мое путешествие в мир фотографии началось много лет назад, и с тех пор я продолжаю расти и развиваться, ища новые способы передать красоту и эмоции через объектив.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Услуги" с анимацией "падающих карт" -->
+    <section id="services" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-white mb-12">Наши Услуги</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 p-8 rounded-xl shadow-2xl transition-all duration-300 hover:bg-gray-700 service-card-animated interactive-element">
+                    <div class="service-card-inner">
+                        <i class="fas fa-camera text-4xl text-indigo-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Портретная съемка</h3>
+                        <p class="text-gray-400">
+                            Создаем уникальные портреты, которые раскрывают вашу индивидуальность.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-gray-900 p-8 rounded-xl shadow-2xl transition-all duration-300 hover:bg-gray-700 service-card-animated interactive-element" style="animation-delay: 0.2s;">
+                    <div class="service-card-inner">
+                        <i class="fas fa-ring text-4xl text-indigo-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Событийная съемка</h3>
+                        <p class="text-gray-400">
+                            Запечатлим важные моменты вашей жизни: свадьбы, юбилеи, корпоративы.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-gray-900 p-8 rounded-xl shadow-2xl transition-all duration-300 hover:bg-gray-700 service-card-animated interactive-element" style="animation-delay: 0.4s;">
+                    <div class="service-card-inner">
+                        <i class="fas fa-briefcase text-4xl text-indigo-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Коммерческая съемка</h3>
+                        <p class="text-gray-400">
+                            Профессиональные фотографии для вашего бизнеса и рекламных кампаний.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция "Портфолио" с ленивой загрузкой и анимацией -->
+    <section id="portfolio" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-white mb-12">Галерея работ</h2>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Каждая карточка портфолио с эффектом при наведении -->
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/3e3f48/ffffff?text=Работа+1">
+                    <img data-src="https://placehold.co/800x600/3e3f48/ffffff?text=Работа+1" alt="Работа 1" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/4a4e5a/ffffff?text=Работа+2">
+                    <img data-src="https://placehold.co/800x600/4a4e5a/ffffff?text=Работа+2" alt="Работа 2" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/5b5d6b/ffffff?text=Работа+3">
+                    <img data-src="https://placehold.co/800x600/5b5d6b/ffffff?text=Работа+3" alt="Работа 3" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/6f7281/ffffff?text=Работа+4">
+                    <img data-src="https://placehold.co/800x600/6f7281/ffffff?text=Работа+4" alt="Работа 4" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/7a7f92/ffffff?text=Работа+5">
+                    <img data-src="https://placehold.co/800x600/7a7f92/ffffff?text=Работа+5" alt="Работа 5" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/8d91a1/ffffff?text=Работа+6">
+                    <img data-src="https://placehold.co/800x600/8d91a1/ffffff?text=Работа+6" alt="Работа 6" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/9ba0b4/ffffff?text=Работа+7">
+                    <img data-src="https://placehold.co/800x600/9ba0b4/ffffff?text=Работа+7" alt="Работа 7" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl image-card-hover-effect cursor-pointer portfolio-item interactive-element" data-img-src="https://placehold.co/800x600/acb1c4/ffffff?text=Работа+8">
+                    <img data-src="https://placehold.co/800x600/acb1c4/ffffff?text=Работа+8" alt="Работа 8" class="w-full h-64 object-cover lazy-load-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Отзывы" -->
+    <section id="testimonials" class="py-20 bg-gray-800 fade-in-up">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-white mb-12">Что говорят клиенты</h2>
+            <div class="max-w-3xl mx-auto testimonial-slider relative">
+                <div id="testimonial-container" class="relative overflow-hidden h-64">
+                    <!-- Слайды с отзывами -->
+                    <div class="testimonial-slide active absolute w-full p-6 text-center transition-opacity duration-500 ease-in-out">
+                        <p class="text-xl italic text-gray-400 mb-6">
+                            "Aetheria Photography — это не просто фотограф, это художник! Каждая фотография — шедевр. Я в восторге от результата!"
+                        </p>
+                        <p class="font-bold text-white">- Анна К.</p>
+                    </div>
+                    <div class="testimonial-slide absolute w-full p-6 text-center transition-opacity duration-500 ease-in-out">
+                        <p class="text-xl italic text-gray-400 mb-6">
+                            "Работать с Aetheria было невероятно легко и приятно. Профессионализм на высшем уровне, а фотографии превзошли все ожидания."
+                        </p>
+                        <p class="font-bold text-white">- Иван Г.</p>
+                    </div>
+                    <div class="testimonial-slide absolute w-full p-6 text-center transition-opacity duration-500 ease-in-out">
+                        <p class="text-xl italic text-gray-400 mb-6">
+                            "Я нашла своего идеального фотографа. Кадры получились живыми, эмоциональными и очень красивыми. Всем рекомендую!"
+                        </p>
+                        <p class="font-bold text-white">- Мария П.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Контакты" -->
+    <section id="contact" class="py-20 bg-gray-900 fade-in-up">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-white mb-12">Свяжитесь со мной</h2>
+            <div class="max-w-xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md bg-gray-700 text-white placeholder-gray-400 border-transparent focus:ring-indigo-400 focus:border-indigo-400 p-3 interactive-element" placeholder="Ваше имя" required>
+                    </div>
+                    <div>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md bg-gray-700 text-white placeholder-gray-400 border-transparent focus:ring-indigo-400 focus:border-indigo-400 p-3 interactive-element" placeholder="Ваш Email" required>
+                    </div>
+                    <div>
+                        <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md bg-gray-700 text-white placeholder-gray-400 border-transparent focus:ring-indigo-400 focus:border-indigo-400 p-3 interactive-element" placeholder="Расскажите о вашем проекте..." required></textarea>
+                    </div>
+                    <div id="form-message" class="text-red-400 text-sm hidden"></div>
+                    <div>
+                        <button type="submit" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-md shadow-lg transition-colors interactive-element">
+                            Отправить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="hover:text-white transition-colors interactive-element"><i class="fab fa-instagram text-2xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors interactive-element"><i class="fab fa-behance text-2xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors interactive-element"><i class="fab fa-dribbble text-2xl"></i></a>
+            </div>
+            <p class="flex items-center justify-center space-x-2">
+                <span>&copy; 2024 Aetheria Photography. Все права защищены.</span>
+                <span id="email-footer">aetheria@photography.com</span>
+                <button id="copy-email-btn" class="text-indigo-400 hover:text-white transition-colors interactive-element" title="Скопировать Email">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для галереи -->
+    <div id="image-modal" class="custom-modal fixed inset-0 flex items-center justify-center z-50 hidden transition-opacity duration-300">
+        <div class="relative bg-gray-800 p-4 rounded-lg max-w-5xl mx-auto shadow-2xl">
+            <button id="close-image-modal" class="absolute top-2 right-2 text-white text-3xl font-bold bg-gray-800 hover:bg-gray-600 rounded-full w-10 h-10 flex items-center justify-center transition-colors interactive-element">
+                &times;
+            </button>
+            <img id="modal-image" src="" alt="Full-size image" class="rounded-lg w-full max-h-[80vh] object-contain">
+            <button id="prev-image" class="absolute left-4 top-1/2 -translate-y-1/2 text-white text-3xl font-bold bg-gray-800 hover:bg-gray-600 rounded-full w-12 h-12 flex items-center justify-center transition-colors interactive-element">&lt;</button>
+            <button id="next-image" class="absolute right-4 top-1/2 -translate-y-1/2 text-white text-3xl font-bold bg-gray-800 hover:bg-gray-600 rounded-full w-12 h-12 flex items-center justify-center transition-colors interactive-element">&gt;</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно для сообщения об успехе -->
+    <div id="success-modal" class="custom-modal fixed inset-0 flex items-center justify-center z-50 hidden transition-opacity duration-300">
+        <div class="relative custom-modal-content p-8 rounded-lg text-center max-w-sm mx-auto shadow-2xl">
+            <h3 class="text-2xl font-bold mb-4">Сообщение отправлено!</h3>
+            <p class="text-gray-400 mb-6">Спасибо за ваш запрос, я свяжусь с вами в ближайшее время.</p>
+            <button id="close-success-modal" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-6 rounded-md transition-colors interactive-element">
+                Закрыть
+            </button>
+        </div>
+    </div>
+    
+    <!-- Sticky CTA Button -->
+    <a href="#contact" id="sticky-cta" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-colors transform hover:scale-110 interactive-element">
+        <i class="fas fa-camera mr-2"></i> Заказать
+    </a>
+
+    <!-- Подключение основного JS-файла -->
+    <script src="script.js"></script>
+</body>
+</html>
