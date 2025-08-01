@@ -15,4 +15,4 @@
 - Vanilla JavaScript
 
 ## 🔗 Демонстрация
-[Ссылка на демо](https://your-demo-link.vercel.app/)
+[Ссылка на демо](https://aetheria-photography.vercel.app/)
